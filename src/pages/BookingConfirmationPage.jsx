@@ -6,16 +6,24 @@ export default function BookingConfirmationPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { getBookingById } = useBookings();
-  const booking = getBookingById(id);
+  const [booking, setBooking] = React.useState(null);
+  const [loading, setLoading] = React.useState(true);
   const confettiRef = useRef(false);
 
   useEffect(() => {
-    if (!confettiRef.current) {
-      confettiRef.current = true;
-      // Trigger celebration animation
-    }
+    getBookingById(id).then(data => {
+      setBooking(data);
+      setLoading(false);
+      if (data && !confettiRef.current) {
+        confettiRef.current = true;
+      }
+    });
     window.scrollTo(0, 0);
-  }, []);
+  }, [id, getBookingById]);
+
+  if (loading) {
+    return <div style={{ paddingTop: 120, textAlign: 'center', minHeight: '100vh', color: 'var(--text-primary)' }}>Loading booking details...</div>;
+  }
 
   if (!booking) {
     return (

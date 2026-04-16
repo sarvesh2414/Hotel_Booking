@@ -26,42 +26,23 @@
   --info: #3b82f6;
 }
 
-:root[data-theme="dark"], :root {
-  --bg: var(--bg);
-  --bg-rgb: 10, 12, 16;
-  --bg-alt: var(--bg-alt);
-  --surface: var(--surface);
-  --card: var(--card);
-  --border: var(--border);
-  --hover: var(--hover);
-
-  --text-primary: var(--text-primary);
-  --text-secondary: var(--text-secondary);
-  --text-muted: var(--text-muted);
-
-  --overlay-light: var(--overlay-light);
-  --overlay-light-border: var(--overlay-light-border);
-  --overlay-medium: var(--overlay-medium);
-  --overlay-strong: var(--overlay-strong);
-}
-
-:root[data-theme="light"] {
-  --bg: #f8fafc;
-  --bg-rgb: 248, 250, 252;
-  --bg-alt: #f1f5f9;
+:root {
+  --bg: #fafafa;
+  --bg-rgb: 250, 250, 250;
+  --bg-alt: #ffffff;
   --surface: #ffffff;
   --card: #ffffff;
-  --border: #e2e8f0;
-  --hover: #f1f5f9;
+  --border: #e8dbce;
+  --hover: #fcfaf8;
 
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #94a3b8;
+  --text-primary: #1a1814;
+  --text-secondary: #5c564d;
+  --text-muted: #8c8378;
 
-  --overlay-light: rgba(0,0,0,0.04);
-  --overlay-light-border: rgba(0,0,0,0.08);
-  --overlay-medium: rgba(0,0,0,0.12);
-  --overlay-strong: rgba(0,0,0,0.15);
+  --overlay-light: rgba(201,168,76,0.05);
+  --overlay-light-border: rgba(201,168,76,0.15);
+  --overlay-medium: rgba(201,168,76,0.25);
+  --overlay-strong: rgba(201,168,76,0.4);
 }
 
 /* ===== RESET ===== */
@@ -131,7 +112,7 @@ img { display: block; max-width: 100%; }
 
 .btn-primary {
   background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: var(--bg);
+  color: #fff;
   box-shadow: 0 4px 15px rgba(201, 168, 76, 0.3);
 }
 .btn-primary:hover {
@@ -229,7 +210,7 @@ img { display: block; max-width: 100%; }
 
 /* ===== GLASS EFFECT ===== */
 .glass {
-  background: rgba(26, 30, 40, 0.7);
+  background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--overlay-light);
@@ -393,22 +374,4 @@ img { display: block; max-width: 100%; }
   .section { padding: 40px 0; }
 }
 
-/* Light Mode Specific Overrides */
-:root[data-theme="light"] .dest-name,
-:root[data-theme="light"] .hero-title,
-:root[data-theme="light"] .dest-count,
-:root[data-theme="light"] .hero-badge {
-  color: #ffffff;
-}
-
-:root[data-theme="light"] .nav-link {
-  color: var(--text-primary);
-}
-
-:root[data-theme="light"] .btn-primary {
-  color: #ffffff;
-}
-
-:root[data-theme="light"] .hero-subtitle {
-  color: rgba(255,255,255,0.8);
-}
+/* Removed light mode specific overrides */

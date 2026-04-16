@@ -3,7 +3,6 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ToastProvider } from './context/ToastContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { BookingProvider } from './context/BookingContext';
-import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
@@ -12,17 +11,20 @@ import HotelDetailPage from './pages/HotelDetailPage';
 import BookingPage from './pages/BookingPage';
 import BookingConfirmationPage from './pages/BookingConfirmationPage';
 import MyBookingsPage from './pages/MyBookingsPage';
+import AdminDashboard from './pages/AdminDashboard';
+import OwnerDashboard from './pages/OwnerDashboard';
 import { LoginPage, SignupPage } from './pages/AuthPages';
 
-// Protected Route wrapper
-const ProtectedRoute = ({ children }) => {
-  const { isAuthenticated, loading } = useAuth();
+const ProtectedRoute = ({ children, allowedRoles }) => {
+  const { isAuthenticated, loading, user } = useAuth();
   if (loading) return null;
   if (!isAuthenticated) return <Navigate to="/login" replace />;
+  if (allowedRoles && !allowedRoles.includes(user?.role)) return <Navigate to="/" replace />;
   return children;
 };
 
 function AppRoutes() {
+  const { isAdmin, isOwner } = useAuth();
   return (
     <>
       <Navbar />
@@ -32,10 +34,10 @@ function AppRoutes() {
         <Route path="/hotels/:id" element={<HotelDetailPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/signup" element={<SignupPage />} />
-        
-        {/* Protected Routes */}
+
+        {/* User routes */}
         <Route path="/booking/:hotelId/:roomId" element={
-          <ProtectedRoute>
+          <ProtectedRoute allowedRoles={['user', 'admin']}>
             <BookingPage />
           </ProtectedRoute>
         } />
@@ -45,12 +47,35 @@ function AppRoutes() {
           </ProtectedRoute>
         } />
         <Route path="/bookings" element={
-          <ProtectedRoute>
+          <ProtectedRoute allowedRoles={['user']}>
             <MyBookingsPage />
           </ProtectedRoute>
         } />
-        
-        {/* Catch all */}
+
+        {/* Admin route */}
+        <Route path="/admin" element={
+          <ProtectedRoute allowedRoles={['admin']}>
+            <AdminDashboard />
+          </ProtectedRoute>
+        } />
+        <Route path="/admin/*" element={
+          <ProtectedRoute allowedRoles={['admin']}>
+            <AdminDashboard />
+          </ProtectedRoute>
+        } />
+
+        {/* Owner route */}
+        <Route path="/owner" element={
+          <ProtectedRoute allowedRoles={['owner']}>
+            <OwnerDashboard />
+          </ProtectedRoute>
+        } />
+        <Route path="/owner/*" element={
+          <ProtectedRoute allowedRoles={['owner']}>
+            <OwnerDashboard />
+          </ProtectedRoute>
+        } />
+
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <Footer />
@@ -60,16 +85,14 @@ function AppRoutes() {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <ToastProvider>
-        <AuthProvider>
-          <BookingProvider>
-            <BrowserRouter>
-              <AppRoutes />
-            </BrowserRouter>
-          </BookingProvider>
-        </AuthProvider>
-      </ToastProvider>
-    </ThemeProvider>
+    <ToastProvider>
+      <AuthProvider>
+        <BookingProvider>
+          <BrowserRouter>
+            <AppRoutes />
+          </BrowserRouter>
+        </BookingProvider>
+      </AuthProvider>
+    </ToastProvider>
   );
 }

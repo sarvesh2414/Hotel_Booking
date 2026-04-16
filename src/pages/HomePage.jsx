@@ -21,7 +21,7 @@ const DESTINATIONS = [
 ];
 
 const TESTIMONIALS = [
-  { name: 'Priya Sharma', location: 'Bangalore', rating: 5, text: 'LuxeStay made our anniversary trip absolutely magical! The Grand Maharaja Palace was beyond our expectations. Every detail was perfect.', avatar: 'P' },
+  { name: 'Priya Sharma', location: 'Bangalore', rating: 5, text: 'Royal Rooms made our anniversary trip absolutely magical! The Grand Maharaja Palace was beyond our expectations. Every detail was perfect.', avatar: 'P' },
   { name: 'Rahul Mehta', location: 'Mumbai', rating: 5, text: 'Booked the Kerala backwater villa for our honeymoon. The process was seamless and the hotel was even better than the photos. Highly recommended!', avatar: 'R' },
   { name: 'Sneha Iyer', location: 'Chennai', rating: 5, text: 'The best hotel booking experience I\'ve ever had. The Rajputana Heritage Haveli was a dream — authentic, luxurious, and incredibly welcoming.', avatar: 'S' },
 ];
@@ -153,8 +153,8 @@ export default function HomePage() {
       <section className="section why-section">
         <div className="container">
           <div className="section-header">
-            <span className="section-eyebrow">Why LuxeStay</span>
-            <h2 className="section-title">The <span className="text-gradient">LuxeStay</span> Advantage</h2>
+            <span className="section-eyebrow">Why Royal Rooms</span>
+            <h2 className="section-title">The <span className="text-gradient">Royal Rooms</span> Advantage</h2>
           </div>
           <div className="grid-4 why-grid">
             {WHY_US.map((item, i) => (
@@ -204,7 +204,7 @@ export default function HomePage() {
             <div className="cta-bg" />
             <div className="cta-content">
               <h2 className="cta-title font-serif">Start Your Luxury Journey Today</h2>
-              <p className="cta-subtitle">Join 50,000+ travelers who trust LuxeStay for their premium hotel experiences.</p>
+              <p className="cta-subtitle">Join 50,000+ travelers who trust Royal Rooms for their premium hotel experiences.</p>
               <div className="cta-buttons">
                 <button className="btn btn-primary btn-lg" onClick={() => navigate('/hotels')}>Explore Hotels</button>
                 <button className="btn btn-ghost btn-lg" onClick={() => navigate('/signup')}>Create Free Account</button>
@@ -223,7 +223,7 @@ export default function HomePage() {
         }
         .hero-bg {
           position: absolute; inset: 0; z-index: 0;
-          background: linear-gradient(135deg, var(--bg) 0%, #0f1320 40%, var(--bg) 100%);
+          background: linear-gradient(135deg, var(--bg) 0%, #fefcf5 40%, var(--bg) 100%);
         }
         .hero-gradient {
           position: absolute; inset: 0;
@@ -286,7 +286,7 @@ export default function HomePage() {
         .hero-stats {
           position: relative; z-index: 1;
           display: flex; justify-content: center; gap: 0;
-          background: rgba(26,30,40,0.8); backdrop-filter: blur(20px);
+          background: rgba(255,255,255,0.8); backdrop-filter: blur(20px);
           border-top: 1px solid var(--overlay-light);
           border-bottom: 1px solid var(--overlay-light);
         }
@@ -376,7 +376,7 @@ export default function HomePage() {
           position: absolute; top: 10px; left: 30px;
         }
         .testimonial-text {
-          font-size: 1.05rem; color: #d0d5e8; line-height: 1.8;
+          font-size: 1.05rem; color: var(--text-secondary); line-height: 1.8;
           margin-bottom: 28px; position: relative; z-index: 1; font-style: italic;
         }
         .testimonial-author { display: flex; align-items: center; justify-content: center; gap: 14px; }

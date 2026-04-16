@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useBookings } from '../context/BookingContext';
@@ -6,12 +6,19 @@ import { useToast } from '../context/ToastContext';
 
 export default function MyBookingsPage() {
   const { user } = useAuth();
-  const { getUserBookings, cancelBooking } = useBookings();
+  const { loadUserBookings, bookings, cancelBooking } = useBookings();
   const navigate = useNavigate();
   const toast = useToast();
   const [activeTab, setActiveTab] = useState('upcoming');
+  const [loading, setLoading] = useState(true);
 
-  const myBookings = getUserBookings(user?.id);
+  useEffect(() => {
+    if (user?.id) {
+      loadUserBookings(user.id).finally(() => setLoading(false));
+    }
+  }, [user?.id, loadUserBookings]);
+
+  const myBookings = bookings || [];
   const now = new Date().toISOString();
 
   const upcoming = myBookings.filter(b => b.status === 'confirmed' && b.checkIn >= now.split('T')[0]);
@@ -54,7 +61,9 @@ export default function MyBookingsPage() {
           </button>
         </div>
 
-        {displayBookings.length === 0 ? (
+        {loading ? (
+           <div className="empty-state"><h3>Loading your bookings...</h3></div>
+        ) : displayBookings.length === 0 ? (
           <div className="empty-state">
             <div className="empty-icon">🏨</div>
             <h3>No {activeTab} bookings</h3>

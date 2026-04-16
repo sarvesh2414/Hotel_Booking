@@ -12,7 +12,7 @@ export default function Footer() {
             <div className="footer-logo">
               <div className="logo-icon">✦</div>
               <div>
-                <span className="logo-name">LuxeStay</span>
+                <span className="logo-name">Royal Rooms</span>
                 <span className="logo-tagline">Premium Hotels</span>
               </div>
             </div>
@@ -56,14 +56,14 @@ export default function Footer() {
             <div className="contact-items">
               <div className="contact-item"><span>📍</span><span>Mumbai, India</span></div>
               <div className="contact-item"><span>📞</span><span>+91 98765 43210</span></div>
-              <div className="contact-item"><span>✉️</span><span>hello@luxestay.in</span></div>
+              <div className="contact-item"><span>✉️</span><span>hello@royalrooms.in</span></div>
               <div className="contact-item"><span>🕐</span><span>24/7 Support</span></div>
             </div>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <p>© {year} LuxeStay. Crafted with ❤️ in India. All rights reserved.</p>
+          <p>© {year} Royal Rooms. Crafted with ❤️ in India. All rights reserved.</p>
           <div className="payment-icons">
             {['VISA', 'MC', 'UPI', 'GPay'].map(p => (
               <span key={p} className="pay-badge">{p}</span>

@@ -95,8 +95,7 @@ export default function BookingPage() {
     if (!validateStep2()) return;
     setLoading(true);
     try {
-      await new Promise(r => setTimeout(r, 1500));
-      const booking = createBooking({
+      const booking = await createBooking({
         userId: user.id,
         hotelId: hotel.id,
         hotelName: hotel.name,
@@ -119,10 +118,10 @@ export default function BookingPage() {
         specialRequests: form.specialRequests,
         paymentMethod: form.paymentMethod,
       });
-      toast.success('Booking confirmed! 🎉', 'Your room has been reserved successfully');
-      navigate(`/booking-confirmation/${booking.id}`);
+      toast.success('Booking confirmed! 🎉', 'Your room has been reserved successfully. A confirmation has been sent to your email.');
+      navigate(`/bookings`);
     } catch (err) {
-      toast.error('Booking failed', 'Please try again');
+      toast.error('Booking failed', err.message || 'Please try again');
     } finally {
       setLoading(false);
     }
