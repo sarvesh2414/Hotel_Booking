@@ -2,6 +2,8 @@ package com.example.hotel.application.controller;
 
 import java.util.List;
 
+import jakarta.validation.Valid;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -28,7 +30,7 @@ public class EmailLogController {
     }
 
     @PostMapping
-    public EmailLog createEmailLog(@RequestBody EmailLogRequest request) {
+    public EmailLog createEmailLog(@Valid @RequestBody EmailLogRequest request) {
         return emailLogService.createEmailLog(request);
     }
 }

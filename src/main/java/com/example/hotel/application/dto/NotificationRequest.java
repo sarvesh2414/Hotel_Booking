@@ -1,8 +1,10 @@
 package com.example.hotel.application.dto;
 
+import jakarta.validation.constraints.*;
+
 public record NotificationRequest(
-        Long userId,
-        String message,
-        String type,
-        Boolean isRead) {
-}
+    @NotNull(message = "User ID required") Long userId,
+    @NotBlank(message = "Message required") String message,
+    @NotBlank(message = "Type required") String type,
+    Boolean isRead
+) {}

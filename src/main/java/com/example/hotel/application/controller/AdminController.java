@@ -1,6 +1,8 @@
 package com.example.hotel.application.controller;
 
 import java.util.List;
+import jakarta.validation.Valid;
+
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -27,7 +29,7 @@ public class AdminController {
     }
 
     @PostMapping
-    public Admin createAdmin(@RequestBody Admin admin) {
+    public Admin createAdmin(@Valid @RequestBody Admin admin) {
         return adminService.saveAdmin(admin);
     }
 }

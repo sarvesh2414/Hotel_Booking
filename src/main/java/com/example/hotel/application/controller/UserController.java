@@ -1,5 +1,7 @@
 package com.example.hotel.application.controller;
 
+import jakarta.validation.Valid;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -29,12 +31,12 @@ public class UserController {
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<UserProfileResponse> signup(@RequestBody UserSignupRequest request) {
+    public ResponseEntity<UserProfileResponse> signup(@Valid @RequestBody UserSignupRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(userService.register(request));
     }
 
     @PostMapping("/login")
-    public UserProfileResponse login(@RequestBody UserLoginRequest request) {
+    public UserProfileResponse login(@Valid @RequestBody UserLoginRequest request) {
         return userService.login(request);
     }
 
@@ -44,7 +46,7 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
-    public UserProfileResponse updateProfile(@PathVariable Long id, @RequestBody UserUpdateRequest request) {
+    public UserProfileResponse updateProfile(@PathVariable Long id, @Valid @RequestBody UserUpdateRequest request) {
         return userService.updateProfile(id, request);
     }
 }

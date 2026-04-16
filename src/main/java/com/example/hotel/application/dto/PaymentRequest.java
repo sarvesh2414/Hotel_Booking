@@ -1,9 +1,11 @@
 package com.example.hotel.application.dto;
 
+import jakarta.validation.constraints.*;
+
 public record PaymentRequest(
-        Long bookingId,
-        Double amount,
-        String status,
-        String paymentMethod,
-        String transactionId) {
-}
+    @NotNull(message = "Booking ID required") Long bookingId,
+    @Positive(message = "Amount must be positive") Double amount,
+    @NotBlank(message = "Payment method required") String paymentMethod,
+    String status,
+    String transactionId
+) {}

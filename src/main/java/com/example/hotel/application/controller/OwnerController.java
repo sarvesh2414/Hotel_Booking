@@ -2,6 +2,8 @@ package com.example.hotel.application.controller;
 
 import java.util.List;
 
+import jakarta.validation.Valid;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -27,7 +29,7 @@ public class OwnerController {
     }
 
     @PostMapping
-    public Owner createOwner(@RequestBody Owner owner) {
+    public Owner createOwner(@Valid@RequestBody Owner owner) {
         return ownerService.saveOwner(owner);
     }
 }

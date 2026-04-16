@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
+
 import com.example.hotel.application.dto.BookingRequest;
 import com.example.hotel.application.entity.Booking;
 import com.example.hotel.application.service.BookingService;
@@ -23,7 +25,7 @@ public class BookingController {
     private BookingService bookingService;
 
     @PostMapping("/book")
-    public Booking bookRoom(@RequestBody BookingRequest request) {
+    public Booking bookRoom(@Valid @RequestBody BookingRequest request) {
         return bookingService.saveBooking(request);
     }
 
